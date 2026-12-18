@@ -31,6 +31,20 @@ button:focus-visible{outline:2px solid #d97706;outline-offset:2px}
 .ro .frm,.ro .x{display:none!important}.ro input[type=checkbox]{pointer-events:none}
 .ring{outline:3px solid #0d9488}
 .nv.on{background:#ecfdf5;border-top:2px solid #0d9488}
+.tl{position:relative;padding-left:36px}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:#e2e8f0;border-radius:3px}
+.tlf{position:absolute;left:11px;top:8px;width:3px;background:linear-gradient(#0d9488,#d97706);border-radius:3px;height:calc((100% - 16px)*var(--p))}
+.tn{position:relative;margin-bottom:14px}
+.nd{position:absolute;left:-36px;top:0;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#475569}
+.nd.dn{background:#0d9488;border-color:#0d9488;color:#fff}
+.nd.cu{border-color:#d97706;animation:pulse 1.8s infinite}
+.pf>div{transition:width .8s ease}
+.an .tlf{animation:grow 1.3s ease-out both}
+.an .tn{animation:rise .55s ease-out both;animation-delay:calc(var(--i)*.18s)}
+@keyframes grow{from{height:0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,119,6,.55)}70%{box-shadow:0 0 0 10px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
+@media(prefers-reduced-motion:reduce){.an .tlf,.an .tn,.nd.cu{animation:none}}
 .nv{flex:1;font-size:10px;padding:6px 0;color:#64748b;min-width:0}.nv.on{color:#0f766e;font-weight:700}
 </style>
 </head>
@@ -132,7 +146,7 @@ var GUARD={tog:'chk',delC:'chk',addC:'chk',saveT:'tgt',editT:'tgt',delT:'tgt',ad
 function can(t){return !EDIT[t]||EDIT[t].indexOf(cur)>=0}
 function hp(n,p){var s='pkaa:'+n+':'+p,h=5381,h2=7,i;for(i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;for(i=s.length-1;i>=0;i--)h2=((h2<<5)^(h2>>>3)^s.charCodeAt(i))|0;return h.toString(36)+h2.toString(36)}
 function validP(p){if(!/^\d{6}$/.test(p))return false;var d=+p.slice(0,2),m=+p.slice(2,4);return d>=1&&d<=31&&m>=1&&m<=12}
-var TIPS={home:'Ini dashboard pribadi Anda. Angka hari menunjukkan sisa waktu ke tiga tanggal penting. "Fokus Saya" berisi langkah yang paling perlu dikerjakan, "Tugasku" adalah daftar yang Anda atur sendiri, dan "Tugas dari Abi/Umi" berisi tugas yang diberikan untuk Anda. Abi dan Umi memberi tugas lewat kartu "Beri Tugas". Kartu Tugas Harian Liburan khusus untuk Ade dan dikelola Abi/Umi; kartu Persiapan berikutnya khusus untuk Aa. Tekan ikon 📷 pada foto untuk memasang foto profil Anda.',
+var TIPS={home:'Ini dashboard pribadi Anda. Angka hari menunjukkan sisa waktu ke tiga tanggal penting. "Fokus Saya" berisi langkah yang paling perlu dikerjakan, "Tugasku" adalah daftar yang Anda atur sendiri, dan "Tugas dari Abi/Umi" berisi tugas yang diberikan untuk Anda. Abi dan Umi memberi tugas lewat kartu "Beri Tugas". Kartu Tugas Harian Liburan khusus untuk Ade dan dikelola Abi/Umi; kartu Persiapan berikutnya khusus untuk Aa. Garis waktu beranimasi menunjukkan perjalanan persiapan Aa dan hari Ade dari pagi sampai malam. Tekan ikon 📷 pada foto untuk memasang foto profil Anda.',
 fam:'Pilih jenis pesan (doa, semangat, update), tulis, lalu Kirim. Semua anggota melihat pesan setelah data tersinkron ke Sheets. Anda bisa mengubah dan menghapus pesan sendiri; Abi dan Umi bisa menghapus semua. Tekan 🤲 ❤️ 💪 untuk memberi reaksi.',
 chk:'Centang langkah yang sudah selesai, progres tiap kategori naik otomatis. Tambahkan langkah baru lewat kolom di bawah tiap kategori. Kartu Berkas Pendaftaran melacak dokumen yang harus disiapkan; tekan 🔗 untuk menautkan berkasnya di Google Drive.',
 cal:'Tekan + Kalender untuk menyimpan jadwal ke Google Calendar. Jadwal yang sudah lewat tampak pudar. Cek ulang tanggal di portal resmi.',
@@ -155,7 +169,7 @@ function holH(){var h=S.hol;if(!h||(cur!=='Ade'&&cur!=='Abi'&&cur!=='Umi'))retur
  var td=today(),log=h.log[td]||[],tot=h.tasks.length,n=h.tasks.filter(function(x){return log.indexOf(x.id)>=0}).length,pc=tot?Math.round(n*100/tot):0;
  var rng=h.from&&h.to?'Liburan '+fmt(h.from)+' – '+fmt(h.to)+(td>=h.from&&td<=h.to?' · sedang berlangsung':td<h.from?' · belum mulai':' · sudah selesai'):'Tanggal liburan belum diatur';
  if(cur==='Ade'){var grp=['Pagi','Siang','Sore','Malam'].map(function(g){var it=h.tasks.filter(function(x){return x.g===g});return it.length?'<div class="text-xs font-bold text-[#d97706] mt-2">'+g+'</div>'+it.map(function(x){var on=log.indexOf(x.id)>=0;return '<div class="flex items-start gap-2 py-1"><input type="checkbox" class="mt-1" style="accent-color:#0d9488" data-a="togH" data-id="'+x.id+'" '+(on?'checked':'')+'><span class="flex-1 text-sm '+(on?'line-through text-slate-400':'')+'">'+esc(x.t)+'</span></div>'}).join(''):''}).join('');
-  return '<div class="c" style="border-left:4px solid #f59e0b"><div class="flex justify-between"><div class="h">☀️ Tugas Harian Liburan</div><div class="text-sm font-bold text-[#d97706]">'+n+'/'+tot+'</div></div><div class="text-xs text-slate-500 mb-1">'+rng+' · 🔥 '+streak()+' hari berturut-turut</div><div class="bar mb-1"><div style="width:'+pc+'%"></div></div>'+grp+(tot&&n===tot?'<div class="text-sm text-emerald-700 mt-2">Hebat! Semua tugas hari ini selesai 🎉</div>':'')+'</div>'}
+  return '<div class="c" style="border-left:4px solid #f59e0b"><div class="flex justify-between"><div class="h">☀️ Tugas Harian Liburan</div><div class="text-sm font-bold text-[#d97706]">'+n+'/'+tot+'</div></div><div class="text-xs text-slate-500 mb-1">'+rng+' · 🔥 '+streak()+' hari berturut-turut</div><div class="bar mb-1"><div style="width:'+pc+'%"></div></div>'+tlDay(h,log)+(tot&&n===tot?'<div class="text-sm text-emerald-700 mt-2">Hebat! Semua tugas hari ini selesai 🎉</div>':'')+'</div>'}
  var wk='';for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var l=h.log[ymd(dd)]||[],c=h.tasks.filter(function(x){return l.indexOf(x.id)>=0}).length;wk+='<div class="text-center text-xs"><div>'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'][dd.getDay()]+'</div><div class="text-lg">'+(tot&&c===tot?'✅':c?'🟡':'⬜')+'</div></div>'}
  return '<div class="c" style="border-left:4px solid #f59e0b"><div class="h">☀️ Tugas Harian Ade (liburan)</div><div class="text-xs text-slate-500 mb-2">'+rng+'<br>Hari ini '+n+'/'+tot+' · 🔥 '+streak()+' hari berturut-turut</div><div class="grid grid-cols-7 gap-1 mb-2">'+wk+'</div><div class="text-xs text-slate-500 mb-1">✅ semua selesai · 🟡 sebagian · ⬜ belum</div>'+h.tasks.map(function(x){return '<div class="flex items-center gap-2 py-1 text-sm"><span class="text-xs rounded-full px-2 bg-amber-100 text-amber-800">'+esc(x.g)+'</span><span class="flex-1 min-w-0">'+esc(x.t)+'</span>'+B('delH',x.id,'✕','x')+'</div>'}).join('')+'<div class="flex gap-2 mt-2"><select id="hg" class="i" style="max-width:90px"><option>Pagi</option><option>Siang</option><option>Sore</option><option>Malam</option></select><input id="ht" class="i" placeholder="Tambah tugas harian..."><button class="b" data-a="addH">Tambah</button></div><div class="grid grid-cols-2 gap-2 mt-2"><label class="text-xs text-slate-500">Mulai liburan<input id="hf" type="date" class="i" value="'+esc(h.from||'')+'"></label><label class="text-xs text-slate-500">Selesai liburan<input id="hu" type="date" class="i" value="'+esc(h.to||'')+'"></label></div><div class="mt-2">'+B('saveHol','','Simpan tanggal liburan','b')+'</div></div>'}
 function aaN(){if(cur!=='Aa')return '';var l=(S.prep||[]).filter(function(x){return !x.done}).slice(0,3);
@@ -163,6 +177,20 @@ function aaN(){if(cur!=='Aa')return '';var l=(S.prep||[]).filter(function(x){ret
 function prepH(){if(cur==='Ade')return '';var pp=S.prep||[],f=true;
  return '<div class="c"><div class="h">🧭 Peta Persiapan Kuliah Aa</div><div class="text-xs text-slate-500 mb-2">Langkah rinci dari sekarang sampai pengumuman. Buka tiap fase dan centang saat selesai.</div>'+PH.map(function(nm,i){var it=pp.filter(function(x){return x.ph===i}),d=it.filter(function(x){return x.done}).length,op=f&&d<it.length;if(op)f=false;
   return '<details class="border border-slate-200 rounded-lg mb-2" '+(op?'open':'')+'><summary class="p-2 text-sm font-semibold cursor-pointer flex justify-between"><span>'+nm+'</span><span class="text-[#d97706]">'+d+'/'+it.length+'</span></summary><div class="px-2 pb-2">'+it.map(function(x){return '<div class="flex items-start gap-2 py-1"><input type="checkbox" class="mt-1" style="accent-color:#0d9488" data-a="togP" data-id="'+x.id+'" '+(x.done?'checked':'')+'><span class="flex-1 text-sm '+(x.done?'line-through text-slate-400':'')+'">'+esc(x.t)+'</span>'+B('delP',x.id,'✕','x')+'</div>'}).join('')+'</div></details>'}).join('')+'<div class="frm flex gap-2"><select id="pf" class="i" style="max-width:100px">'+PH.map(function(n,i){return '<option value="'+i+'">Fase '+(i+1)+'</option>'}).join('')+'</select><input id="pn" class="i" placeholder="Tambah langkah..."><button class="b" data-a="addP">Tambah</button></div></div>'}
+var ANIM=true;
+var PW=[['2026-12-01','2027-01-12'],['2027-01-13','2027-03-28'],['2027-03-29','2027-04-19'],['2027-04-20','2027-06-30']];
+function tlAa(){if(cur!=='Aa')return '';var pp=S.prep||[],td=today(),fill=0;
+ var st=PH.map(function(nm,i){var it=pp.filter(function(x){return x.ph===i}),d=it.filter(function(x){return x.done}).length;fill+=it.length?d/it.length:0;return{i:i,nm:nm,it:it,d:d,n:it.length,full:it.length>0&&d===it.length}});
+ var ci=-1;st.forEach(function(x){if(ci<0&&td>=PW[x.i][0]&&td<=PW[x.i][1])ci=x.i});if(ci<0)ci=td<PW[0][0]?0:3;
+ return '<div class="c"><div class="h">🗺️ Garis Waktu Persiapan Aa</div><div class="tl'+(ANIM?' an':'')+'" style="--p:'+Math.min(1,fill/PH.length).toFixed(2)+'"><div class="tlf"></div>'+st.map(function(x){
+  var nt=x.it.filter(function(t){return !t.done}).slice(0,2),ms=EV.filter(function(e){return e[1]>=PW[x.i][0]&&e[1]<=PW[x.i][1]});
+  return '<div class="tn" style="--i:'+x.i+'"><div class="nd '+(x.full?'dn':x.i===ci?'cu':'')+'">'+(x.full?'✓':x.i+1)+'</div><div class="flex justify-between gap-2 text-sm font-semibold"><span>'+x.nm+'</span><span class="text-[#d97706] shrink-0">'+x.d+'/'+x.n+'</span></div><div class="text-xs text-slate-500">'+fmt(PW[x.i][0])+' – '+fmt(PW[x.i][1])+(x.i===ci&&!x.full?' · sekarang':'')+(td>PW[x.i][1]&&!x.full?' · melewati tenggat':'')+'</div><div class="bar pf my-1"><div style="width:'+(x.n?Math.round(x.d*100/x.n):0)+'%"></div></div>'
+  +(x.i===ci?nt.map(function(t){return '<div class="text-xs text-slate-700">• '+esc(t.t)+'</div>'}).join(''):'')
+  +'<div class="flex flex-wrap gap-1 mt-1">'+ms.map(function(e){return '<span class="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-800">📌 '+fmt(e[1]).replace(/ \d{4}$/,'')+' · '+esc(e[0])+'</span>'}).join('')+'</div></div>'}).join('')+'</div></div>'}
+function tlDay(h,log){var hr=new Date().getHours(),cg=hr<11?'Pagi':hr<15?'Siang':hr<18?'Sore':'Malam',ic={Pagi:'🌅',Siang:'☀️',Sore:'🌇',Malam:'🌙'},tot=h.tasks.length,n=h.tasks.filter(function(x){return log.indexOf(x.id)>=0}).length;
+ var gs=['Pagi','Siang','Sore','Malam'].filter(function(g){return h.tasks.some(function(x){return x.g===g})});
+ return '<div class="tl'+(ANIM?' an':'')+'" style="--p:'+(tot?(n/tot).toFixed(2):0)+'"><div class="tlf"></div>'+gs.map(function(g,i){var it=h.tasks.filter(function(x){return x.g===g}),d=it.filter(function(x){return log.indexOf(x.id)>=0}).length,full=d===it.length;
+  return '<div class="tn" style="--i:'+i+'"><div class="nd '+(full?'dn':g===cg?'cu':'')+'">'+(full?'✓':ic[g])+'</div><div class="flex justify-between text-sm font-semibold"><span>'+g+(g===cg&&!full?' · sekarang':'')+'</span><span class="text-[#d97706]">'+d+'/'+it.length+'</span></div><div class="flex flex-wrap gap-1 mt-1">'+it.map(function(x){var on=log.indexOf(x.id)>=0;return '<button class="ch'+(on?' on':'')+'" style="border-radius:12px;text-align:left" data-a="togH" data-id="'+x.id+'">'+(on?'✓ ':'')+esc(x.t)+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'}
 function pts(n){return (S.assign||[]).filter(function(x){return x.to===n&&x.done}).length+(S.mine[n]||[]).filter(function(x){return x.done}).length}
 function dueT(x){return (x.due?' · '+(x.due<today()&&!x.done?'<b class="text-red-600">terlambat, tenggat '+fmt(x.due)+'</b>':'tenggat '+fmt(x.due)):'')+(x.rep?' · 🔁 tiap minggu':'')}
 function docsH(){var d=S.docs||[],n=d.filter(function(x){return x.done}).length;
@@ -220,7 +248,7 @@ function home(){var p=pct(),now=Date.now(),d=DASH[cur]||DASH.Aa,cl=['#0d9488','#
  if(ma.length||cur==='Ade'||cur==='Aa'){ag='<div class="c" style="border-left:4px solid #0d9488"><div class="h">📬 Tugas dari Abi/Umi ('+ma.filter(function(x){return x.done}).length+'/'+ma.length+' selesai)</div>'+(ma.map(function(x){return '<div class="flex items-start gap-2 py-1"><input type="checkbox" class="mt-1" style="accent-color:#0d9488" data-a="togAs" data-id="'+x.id+'" '+(x.done?'checked':'')+'><div class="flex-1 min-w-0"><div class="text-sm '+(x.done?'line-through text-slate-400':'')+'">'+esc(x.t)+'</div><div class="text-xs text-slate-500">dari '+esc(x.by)+dueT(x)+'</div></div></div>'}).join('')||'<div class="text-sm text-slate-500">Belum ada tugas dari Abi atau Umi.</div>')+'</div>'}
  if(cur==='Abi'||cur==='Umi'){var al=(S.assign||[]).slice().reverse().map(function(x){return '<div class="flex items-start gap-2 py-1 text-sm"><span>'+(x.done?'✅':'⏳')+'</span><div class="flex-1 min-w-0"><div class="'+(x.done?'line-through text-slate-400':'')+'">'+esc(x.t)+'</div><div class="text-xs text-slate-500">untuk '+esc(x.to)+' · dari '+esc(x.by)+dueT(x)+'</div></div>'+B('delAs',x.id,'✕','x')+'</div>'}).join('');
  ag+='<div class="c" style="border-left:4px solid #d97706"><div class="h">📋 Beri Tugas untuk Ade atau Aa</div><select id="at" class="i mb-2"><option>Ade</option><option>Aa</option></select><input id="ax" class="i mb-2" placeholder="Tugas, misalnya: Kerjakan PR Matematika"><input id="ad" type="date" class="i mb-2"><select id="ar" class="i mb-2"><option value="">Sekali saja</option><option value="w">Ulangi tiap minggu</option></select><button class="b" data-a="addAs">Kirim Tugas</button><div class="mt-2">'+(al||'<div class="text-sm text-slate-500">Belum ada tugas yang diberikan.</div>')+'</div></div>'}
- ag=holH()+aaN()+ag;
+ ag=holH()+tlAa()+aaN()+ag;
  var td=today(),nx=EV.filter(function(e){return e[2]>=td})[0],nh=nx?'<div class="c" style="border-left:4px solid #d97706"><div class="text-xs text-slate-500">Jadwal terdekat</div><div class="font-semibold text-sm">'+nx[0]+'</div><div class="text-xs text-slate-600">'+(nx[1]===nx[2]?fmt(nx[1]):fmt(nx[1])+' – '+fmt(nx[2]))+(nx[1]>td?' · '+Math.ceil((new Date(nx[1]+'T00:00:00+07:00')-Date.now())/864e5)+' hari lagi':' · sedang berlangsung')+'</div></div>':'';
  return '<div class="hero"><div class="flex items-center gap-3"><div class="relative shrink-0">'+av(cur,64)+'<label class="cursor-pointer" style="position:absolute;right:-6px;bottom:-6px;background:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 1px 4px #0004">📷<input type="file" id="avf" accept="image/*" class="hidden"></label></div><div class="min-w-0"><div class="font-bold text-lg">Assalamu\'alaikum, '+esc(cur)+'!</div><div class="text-sm opacity-90">'+d.role+'</div>'+(S.avatars[cur]?'<button class="text-xs underline opacity-90" data-a="delAv">Hapus foto</button>':'')+'</div></div><div class="text-sm mt-2">'+d.tip+'</div><div class="bar mt-3" style="background:#ffffff40"><div style="width:'+p.p+'%;background:#fff"></div></div><div class="text-xs mt-1 opacity-90">Progres checklist: '+p.d+' dari '+p.n+' langkah ('+p.p+'%)</div>'+((cur==='Ade'||cur==='Aa')?'<div class="text-sm mt-2 font-semibold">⭐ '+pts(cur)+' bintang · '+['Pemula','Rajin','Juara'][pts(cur)>=15?2:pts(cur)>=5?1:0]+'</div>':'')+'</div>'
  +'<div class="grid grid-cols-3 gap-2">'+cd+'</div><div class="grid grid-cols-2 md:grid-cols-4 gap-2">'+stat+'</div>'
@@ -281,7 +309,7 @@ function render(){var m=$('main');if(!m)return;var tp=$('topnav'),bt=$('botnav')
  if(tab==='set'&&cur!=='Abi')tab='home';
  var tabs=TABS.filter(function(t){return t[0]!=='set'||cur==='Abi'});
  var f={home:home,fam:fam,chk:chk,cal:cal,tgt:tgt,tr:tr,set:set}[tab]||home;
- m.classList.toggle('ro',!can(tab));m.innerHTML=tipH()+f();
+ m.classList.toggle('ro',!can(tab));m.innerHTML=tipH()+f();ANIM=false;
  if(tp)tp.innerHTML=tabs.map(function(t){return '<button class="ch '+(tab===t[0]?'on':'')+'" data-a="tab" data-id="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('');
  if(bt)bt.innerHTML=tabs.map(function(t){return '<button class="nv '+(tab===t[0]?'on':'')+'" data-a="tab" data-id="'+t[0]+'"><div class="text-lg leading-none">'+t[1]+'</div>'+t[2]+'</button>'}).join('');
  if(tab==='tr')drawChart();
@@ -311,7 +339,7 @@ function act(a,id){
  if(a==='pick'){pick=id;lerr='';render();return}
  if(a==='login'){var pw=val('pin');if(!pick)return;if(!validP(pw)){lerr='PIN berupa 6 angka tanggal lahir (ddmmyy).';render();return}
   if(S.users[pick]){if(S.users[pick]!==hp(pick,pw)){lerr='PIN salah. Coba lagi.';render();return}}else{S.users[pick]=hp(pick,pw);save()}
-  cur=pick;S.who=cur;pick=null;lerr='';tab='home';try{sessionStorage.setItem('pkaa_u',cur)}catch(e){}render();silentPull();return}
+  cur=pick;S.who=cur;pick=null;lerr='';tab='home';ANIM=true;try{sessionStorage.setItem('pkaa_u',cur)}catch(e){}render();silentPull();return}
  if(a==='addAs'){if(cur!=='Abi'&&cur!=='Umi')return;var ax=val('ax');if(!ax)return;S.assign.push({id:uid(),to:val('at')||'Ade',by:cur,t:ax,due:val('ad'),rep:val('ar'),done:false,at:new Date().toISOString()});save();render();return}
  if(a==='togAs'){var nw=[];S.assign.forEach(function(x){if(x.id===id&&x.to===cur){x.done=!x.done;if(x.done&&x.rep&&!x.nx){x.nx=1;var d2=new Date((x.due||today())+'T00:00:00Z');d2.setUTCDate(d2.getUTCDate()+7);nw.push({id:uid(),to:x.to,by:x.by,t:x.t,due:d2.toISOString().slice(0,10),rep:x.rep,done:false,at:new Date().toISOString()})}}});S.assign=S.assign.concat(nw);save();render();return}
  if(a==='delAs'){if(cur!=='Abi'&&cur!=='Umi')return;S.assign=S.assign.filter(function(x){return x.id!==id});save();render();return}
@@ -341,7 +369,7 @@ function act(a,id){
  if(a==='delMine'){S.mine[cur]=(S.mine[cur]||[]).filter(function(x){return x.id!==id});save();render();return}
  if(a==='resetPin'){if(cur==='Abi'){delete S.users[id];save();render()}return}
  if(a==='myPin'){var np=val('np');if(!validP(np)){msg('PIN harus 6 angka tanggal lahir (ddmmyy).');return}S.users[cur]=hp(cur,np);save();render();msg('PIN diperbarui.');return}
- if(a==='tab'){tab=id;window.scrollTo(0,0);render();return}
+ if(a==='tab'){tab=id;ANIM=true;window.scrollTo(0,0);render();return}
  if(a==='who'){S.who=id;save();render();return}
  if(a==='addMsg'){var t=val('mt');if(!t)return;S.msgs.push({id:uid(),who:cur,type:val('mk')||'Pesan',t:t,at:new Date().toISOString()});save();render();return}
  if(a==='delMsg'){var dm=S.msgs.filter(function(x){return x.id===id})[0];if(!dm||!(dm.who===cur||cur==='Abi'||cur==='Umi')||!confirm('Hapus pesan ini?'))return;S.msgs=S.msgs.filter(function(x){return x.id!==id});save();render();return}
