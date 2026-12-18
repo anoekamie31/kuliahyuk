@@ -130,7 +130,7 @@ function can(t){return !EDIT[t]||EDIT[t].indexOf(cur)>=0}
 function hp(n,p){var s='pkaa:'+n+':'+p,h=5381,h2=7,i;for(i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;for(i=s.length-1;i>=0;i--)h2=((h2<<5)^(h2>>>3)^s.charCodeAt(i))|0;return h.toString(36)+h2.toString(36)}
 function validP(p){if(!/^\d{6}$/.test(p))return false;var d=+p.slice(0,2),m=+p.slice(2,4);return d>=1&&d<=31&&m>=1&&m<=12}
 var TIPS={home:'Ini dashboard pribadi Anda. Angka hari menunjukkan sisa waktu ke tiga tanggal penting. "Fokus Saya" berisi langkah yang paling perlu dikerjakan, dan "Tugas Saya" adalah daftar pribadi Anda sendiri. Tekan ikon 📷 pada foto untuk memasang foto profil Anda.',
-fam:'Pilih jenis pesan (doa, semangat, update), tulis, lalu Kirim. Semua anggota melihat pesan setelah data tersinkron ke Sheets. Anda bisa menghapus pesan sendiri; Abi dan Umi bisa menghapus semua. Tekan 🤲 ❤️ 💪 untuk memberi reaksi.',
+fam:'Pilih jenis pesan (doa, semangat, update), tulis, lalu Kirim. Semua anggota melihat pesan setelah data tersinkron ke Sheets. Anda bisa mengubah dan menghapus pesan sendiri; Abi dan Umi bisa menghapus semua. Tekan 🤲 ❤️ 💪 untuk memberi reaksi.',
 chk:'Centang langkah yang sudah selesai, progres tiap kategori naik otomatis. Tambahkan langkah baru lewat kolom di bawah tiap kategori.',
 cal:'Tekan + Kalender untuk menyimpan jadwal ke Google Calendar. Jadwal yang sudah lewat tampak pudar. Cek ulang tanggal di portal resmi.',
 tgt:'Urutkan pilihan dari Target Tinggi, Penyeimbang, sampai Jaring Pengaman. Pakai chip untuk menyaring, dan form di bawah untuk menambah atau mengubah target.',
@@ -154,7 +154,7 @@ function loginView(){
  var f='';
  if(pick){var has=!!S.users[pick];f='<div class="c"><div class="h">'+(has?'Masuk sebagai '+pick:'Atur PIN '+pick+' (pertama kali)')+'</div><p class="text-sm text-slate-600 mb-2">'+(has?'Masukkan PIN: tanggal lahir '+pick+' format ddmmyy.':'Isi tanggal lahir '+pick+' format ddmmyy sebagai PIN. Contoh: lahir 5 Maret 2008 → 050308. PIN ini dipakai setiap masuk.')+'</p><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="i mb-2" placeholder="ddmmyy"><div class="text-sm text-red-600 mb-2">'+esc(lerr)+'</div>'+B('login','',has?'Masuk':'Simpan PIN dan Masuk','b')+'</div>'}
  return '<div class="hero text-center"><div class="text-4xl">🎓</div><div class="font-bold text-xl">Panduan Kuliah Aa 2027</div><div class="text-sm opacity-90">Pilih nama Anda, lalu masuk dengan PIN tanggal lahir (ddmmyy).</div></div><div class="grid grid-cols-2 gap-2">'+cards+'</div>'+f+'<details class="tip"><summary>Perangkat baru? Tarik data dari Google Sheets</summary><p class="mt-1">Tempel URL Web App GAS, lalu tarik data agar PIN dan progres sama dengan perangkat lain. URL dan PIN server diberikan oleh Abi (admin).</p><input id="lu" class="i my-2" placeholder="URL Web App GAS" value="'+esc(cfg.url||'')+'"><input id="lp" class="i mb-2" placeholder="PIN server Sheets (jika ada)" value="'+esc(cfg.pin||'')+'">'+B('lpull','','Tarik data','g')+'<div id="msg" class="text-sm mt-1"></div></details>'}
-var S,cfg,tab='home',flt='all',ed={t:null,n:null},st='lokal',tmr=null,chart=null;
+var S,cfg,tab='home',flt='all',ed={t:null,n:null,m:null},st='lokal',tmr=null,chart=null;
 function fix(d){var b=seed();if(!d||typeof d!=='object')return b;Object.keys(b).forEach(function(k){if(d[k]==null)d[k]=b[k]});return d}
 function load(){var r=lsGet(KEY);try{S=fix(r?JSON.parse(r):null)}catch(e){S=seed()}
  try{cfg=JSON.parse(lsGet(CK)||'{}')}catch(e){cfg={}}cfg=cfg||{};st=cfg.url?(cfg.last?'ok':'dirty'):'lokal'}
@@ -194,7 +194,7 @@ function home(){var p=pct(),now=Date.now(),d=DASH[cur]||DASH.Aa,cl=['#0d9488','#
 
 function fam(){var ppl=['Abi','Umi','Aa','Ade'];
  var chips=ppl.map(function(n){return '<button class="ch '+(S.who===n?'on':'')+'" data-a="who" data-id="'+n+'">'+n+'</button>'}).join('');
- var feed=S.msgs.slice().reverse().map(function(m){return '<div class="c"><div class="flex justify-between gap-2 text-xs text-slate-500"><span class="flex items-center gap-1">'+av(m.who,22)+'<b class="text-[#0f766e]">'+esc(m.who)+'</b> · '+esc(m.type)+'</span><span>'+new Date(m.at).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span></div><div class="mt-1 text-sm whitespace-pre-wrap">'+esc(m.t)+'</div><div class="flex items-center justify-between gap-2 mt-1"><div class="flex gap-1">'+['🤲','❤️','💪'].map(function(em){var l=(m.r&&m.r[em])||[];return '<button class="ch'+(l.indexOf(cur)>=0?' on':'')+'" data-a="react" data-id="'+m.id+'|'+em+'">'+em+(l.length?' '+l.length:'')+'</button>'}).join('')+'</div><div class="text-right">'+(m.who===cur||cur==='Abi'||cur==='Umi'?B('delMsg',m.id,'Hapus','x'):'')+'</div></div></div>'}).join('')||'<div class="c text-sm text-slate-500">Belum ada pesan. Tulis doa atau semangat pertama untuk Aa.</div>';
+ var feed=S.msgs.slice().reverse().map(function(m){return '<div class="c"><div class="flex justify-between gap-2 text-xs text-slate-500"><span class="flex items-center gap-1">'+av(m.who,22)+'<b class="text-[#0f766e]">'+esc(m.who)+'</b> · '+esc(m.type)+'</span><span>'+new Date(m.at).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span></div>'+(ed.m===m.id?'<textarea id="me" rows="3" class="i mt-1">'+esc(m.t)+'</textarea><div class="flex gap-2 mt-1">'+B('saveMsg',m.id,'Simpan','b')+B('cancelMsg','','Batal')+'</div>':'<div class="mt-1 text-sm whitespace-pre-wrap">'+esc(m.t)+(m.ed?' <span class="text-xs text-slate-400">(diubah)</span>':'')+'</div>')+'<div class="flex items-center justify-between gap-2 mt-1"><div class="flex gap-1">'+['🤲','❤️','💪'].map(function(em){var l=(m.r&&m.r[em])||[];return '<button class="ch'+(l.indexOf(cur)>=0?' on':'')+'" data-a="react" data-id="'+m.id+'|'+em+'">'+em+(l.length?' '+l.length:'')+'</button>'}).join('')+'</div><div class="text-right">'+(m.who===cur?B('editMsg',m.id,'Ubah','x').replace('class="x"','class="x" style="color:#0f766e"'):'')+(m.who===cur||cur==='Abi'||cur==='Umi'?B('delMsg',m.id,'Hapus','x'):'')+'</div></div></div>'}).join('')||'<div class="c text-sm text-slate-500">Belum ada pesan. Tulis doa atau semangat pertama untuk Aa.</div>';
  return '<div class="c"><div class="h">Kirim pesan sebagai '+esc(cur)+'</div><select id="mk" class="i mb-2"><option>Pesan</option><option>Doa</option><option>Semangat</option><option>Update harian</option></select><textarea id="mt" rows="3" class="i mb-2" placeholder="Tulis pesan..."></textarea>'+B('addMsg','','Kirim','b')+'</div>'+feed}
 
 function chk(){return CATS.map(function(k){var it=S.checklist.filter(function(x){return x.cat===k[0]}),d=it.filter(function(x){return x.done}).length,p=it.length?Math.round(d*100/it.length):0;
@@ -274,6 +274,9 @@ function act(a,id){
  if(a==='login'){var pw=val('pin');if(!pick)return;if(!validP(pw)){lerr='PIN berupa 6 angka tanggal lahir (ddmmyy).';render();return}
   if(S.users[pick]){if(S.users[pick]!==hp(pick,pw)){lerr='PIN salah. Coba lagi.';render();return}}else{S.users[pick]=hp(pick,pw);save()}
   cur=pick;S.who=cur;pick=null;lerr='';tab='home';try{sessionStorage.setItem('pkaa_u',cur)}catch(e){}render();silentPull();return}
+ if(a==='editMsg'){ed.m=id;render();return}
+ if(a==='cancelMsg'){ed.m=null;render();return}
+ if(a==='saveMsg'){var et=val('me');if(!et)return;S.msgs.forEach(function(m){if(m.id===id&&m.who===cur){m.t=et;m.ed=1}});ed.m=null;save();render();return}
  if(a==='react'){var pr=String(id).split('|');S.msgs.forEach(function(m){if(m.id===pr[0]){m.r=m.r||{};var l=m.r[pr[1]]=m.r[pr[1]]||[],k=l.indexOf(cur);if(k>=0)l.splice(k,1);else l.push(cur)}});save();render();return}
  if(a==='saveGoal'){var gv=parseFloat(val('gl'));if(isNaN(gv))return;S.goal=gv;save();render();return}
  if(a==='delAv'){delete S.avatars[cur];save();render();return}
@@ -287,7 +290,7 @@ function act(a,id){
  if(a==='tab'){tab=id;window.scrollTo(0,0);render();return}
  if(a==='who'){S.who=id;save();render();return}
  if(a==='addMsg'){var t=val('mt');if(!t)return;S.msgs.push({id:uid(),who:cur,type:val('mk')||'Pesan',t:t,at:new Date().toISOString()});save();render();return}
- if(a==='delMsg'){S.msgs=S.msgs.filter(function(x){return x.id!==id});save();render();return}
+ if(a==='delMsg'){var dm=S.msgs.filter(function(x){return x.id===id})[0];if(!dm||!(dm.who===cur||cur==='Abi'||cur==='Umi')||!confirm('Hapus pesan ini?'))return;S.msgs=S.msgs.filter(function(x){return x.id!==id});save();render();return}
  if(a==='tog'){S.checklist.forEach(function(x){if(x.id===id)x.done=!x.done});save();render();return}
  if(a==='delC'){S.checklist=S.checklist.filter(function(x){return x.id!==id});save();render();return}
  if(a==='addC'){var v=val('ni_'+id);if(!v)return;S.checklist.push({id:uid(),cat:id,t:v,done:false});save();render();return}
