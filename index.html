@@ -121,7 +121,7 @@ function seed(){
 var NAMES=['Abi','Umi','Aa','Ade'],cur=null,pick=null,lerr='';
 try{cur=sessionStorage.getItem('pkaa_u')}catch(e){}
 var DASH={Aa:{e:'🎓',role:'Pelajar · pemilik rencana',cat:'u',tip:'Isi checklist ujian, catat skor Tryout, dan ikuti jadwal belajar mingguan.'},
-Abi:{e:'👨',role:'Pendamping · urusan administrasi',cat:'a',tip:'Bantu urusan ke TMI Al-Basyariyah: sinkronisasi EMIS, NPSN, SKL, dan ijazah.'},
+Abi:{e:'👨',role:'Admin · urusan administrasi',cat:'a',tip:'Bantu urusan ke TMI Al-Basyariyah: sinkronisasi EMIS, NPSN, SKL, dan ijazah.'},
 Umi:{e:'👩',role:'Pendamping · akun dan dukungan',cat:'s',tip:'Dampingi pembuatan akun SNPMB dan pasfoto, serta kirim doa untuk Aa.'},
 Ade:{e:'🧒',role:'Penyemangat keluarga',cat:null,tip:'Pantau progres Aa dan kirim semangat. Tantang Aa mencatat Tryout minggu ini!'}};
 var EDIT={chk:['Aa','Abi','Umi'],tgt:['Aa','Abi','Umi'],tr:['Aa']};
@@ -135,7 +135,7 @@ chk:'Centang langkah yang sudah selesai, progres tiap kategori naik otomatis. Ta
 cal:'Tekan + Kalender untuk menyimpan jadwal ke Google Calendar. Jadwal yang sudah lewat tampak pudar. Cek ulang tanggal di portal resmi.',
 tgt:'Urutkan pilihan dari Target Tinggi, Penyeimbang, sampai Jaring Pengaman. Pakai chip untuk menyaring, dan form di bawah untuk menambah atau mengubah target.',
 tr:'Isi skor tiap subtes (0–1000), kosongkan yang belum ada; rata-rata dihitung otomatis. Centang jadwal belajar saat selesai dan pakai Pomodoro untuk fokus. Tentukan target skor dan lihat subtes terlemah di kartu analisis.',
-set:'Isi URL Web App dan PIN server untuk sinkron ke Google Sheets, lalu Simpan Pengaturan. Tekan Simpan ke Sheets setelah mengubah data, dan Tarik dari Sheets di perangkat lain. PIN tanggal lahir diatur di bawah.'};
+set:'Menu ini hanya untuk Abi (admin). Isi URL Web App dan PIN server untuk sinkron ke Google Sheets, lalu Simpan Pengaturan. Tekan Simpan ke Sheets setelah mengubah data, dan Tarik dari Sheets di perangkat lain. PIN tanggal lahir diatur di bawah.'};
 function tipH(){var x=TIPS[tab]||'';if(!can(tab))x+=' Halaman ini mode lihat saja untuk akun Anda.';return '<details class="tip" open><summary>💡 Cara pakai halaman ini</summary><p class="mt-1">'+x+'</p></details>'}
 function av(n,px){var a=S.avatars&&S.avatars[n];return a?'<img src="'+a+'" alt="'+esc(n)+'" style="width:'+px+'px;height:'+px+'px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid #fff">':'<span style="font-size:'+Math.round(px*.8)+'px;line-height:1">'+(DASH[n]||{e:'👤'}).e+'</span>'}
 function setAv(f){if(!cur||!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){try{var z=96,c=document.createElement('canvas');c.width=z;c.height=z;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.avatars[cur]=c.toDataURL('image/jpeg',0.7);save();render()}catch(e){}};im.src=r.result};r.readAsDataURL(f)}
@@ -153,7 +153,7 @@ function loginView(){
  var cards=NAMES.map(function(n){var d=DASH[n];return '<button class="c text-left '+(pick===n?'ring':'')+'" data-a="pick" data-id="'+n+'"><div>'+av(n,52)+'</div><div class="font-bold">'+n+'</div><div class="text-xs text-slate-500">'+d.role+'</div><div class="text-xs mt-1 '+(S.users[n]?'text-emerald-700':'text-amber-700')+'">'+(S.users[n]?'PIN aktif':'Belum atur PIN')+'</div></button>'}).join('');
  var f='';
  if(pick){var has=!!S.users[pick];f='<div class="c"><div class="h">'+(has?'Masuk sebagai '+pick:'Atur PIN '+pick+' (pertama kali)')+'</div><p class="text-sm text-slate-600 mb-2">'+(has?'Masukkan PIN: tanggal lahir '+pick+' format ddmmyy.':'Isi tanggal lahir '+pick+' format ddmmyy sebagai PIN. Contoh: lahir 5 Maret 2008 → 050308. PIN ini dipakai setiap masuk.')+'</p><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="i mb-2" placeholder="ddmmyy"><div class="text-sm text-red-600 mb-2">'+esc(lerr)+'</div>'+B('login','',has?'Masuk':'Simpan PIN dan Masuk','b')+'</div>'}
- return '<div class="hero text-center"><div class="text-4xl">🎓</div><div class="font-bold text-xl">Panduan Kuliah Aa 2027</div><div class="text-sm opacity-90">Pilih nama Anda, lalu masuk dengan PIN tanggal lahir (ddmmyy).</div></div><div class="grid grid-cols-2 gap-2">'+cards+'</div>'+f+'<details class="tip"><summary>Perangkat baru? Tarik data dari Google Sheets</summary><p class="mt-1">Tempel URL Web App GAS, lalu tarik data agar PIN dan progres sama dengan perangkat lain.</p><input id="lu" class="i my-2" placeholder="URL Web App GAS" value="'+esc(cfg.url||'')+'">'+B('lpull','','Tarik data','g')+'<div id="msg" class="text-sm mt-1"></div></details>'}
+ return '<div class="hero text-center"><div class="text-4xl">🎓</div><div class="font-bold text-xl">Panduan Kuliah Aa 2027</div><div class="text-sm opacity-90">Pilih nama Anda, lalu masuk dengan PIN tanggal lahir (ddmmyy).</div></div><div class="grid grid-cols-2 gap-2">'+cards+'</div>'+f+'<details class="tip"><summary>Perangkat baru? Tarik data dari Google Sheets</summary><p class="mt-1">Tempel URL Web App GAS, lalu tarik data agar PIN dan progres sama dengan perangkat lain. URL dan PIN server diberikan oleh Abi (admin).</p><input id="lu" class="i my-2" placeholder="URL Web App GAS" value="'+esc(cfg.url||'')+'"><input id="lp" class="i mb-2" placeholder="PIN server Sheets (jika ada)" value="'+esc(cfg.pin||'')+'">'+B('lpull','','Tarik data','g')+'<div id="msg" class="text-sm mt-1"></div></details>'}
 var S,cfg,tab='home',flt='all',ed={t:null,n:null},st='lokal',tmr=null,chart=null;
 function fix(d){var b=seed();if(!d||typeof d!=='object')return b;Object.keys(b).forEach(function(k){if(d[k]==null)d[k]=b[k]});return d}
 function load(){var r=lsGet(KEY);try{S=fix(r?JSON.parse(r):null)}catch(e){S=seed()}
@@ -236,12 +236,12 @@ function set(){var steps=['Buka Google Sheets baru, lalu menu Ekstensi > Apps Sc
  return '<div class="c"><div class="h">Sinkronisasi Google Sheets</div><div class="space-y-2"><input id="su" class="i" placeholder="URL Web App GAS (https://script.google.com/.../exec)" value="'+esc(cfg.url||'')+'"><input id="sp" class="i" placeholder="PIN server Sheets (opsional, bukan PIN tanggal lahir)" value="'+esc(cfg.pin||'')+'"><label class="flex items-center gap-2 text-sm"><input id="sa" type="checkbox" style="accent-color:#0d9488" '+(cfg.auto?'checked':'')+'> Sinkron otomatis saat ada perubahan</label><div class="flex gap-2 flex-wrap">'+B('saveCfg','','Simpan Pengaturan','b')+B('pull','','Tarik dari Sheets')+B('push','','Simpan ke Sheets','a')+'</div><div id="msg" class="text-sm text-slate-600"></div><div class="text-xs text-slate-500">Terakhir sinkron: '+(cfg.last?new Date(cfg.last).toLocaleString('id-ID'):'belum pernah')+'</div></div></div>'
  +'<div class="c"><div class="h">Panduan pemasangan</div><ol class="list-decimal pl-5 text-sm space-y-1">'+steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
  +'<div class="c"><div class="h">Kode Code.gs</div><textarea id="gv" readonly rows="8" class="i" style="font-family:monospace;font-size:12px"></textarea><div class="mt-2">'+B('copy','','Salin Kode Code.gs','b')+'</div></div>'
- +'<div class="c"><div class="h">PIN anggota keluarga</div><p class="text-xs text-slate-500 mb-2">PIN = tanggal lahir ddmmyy. Jika lupa, Abi atau Umi dapat mereset, lalu anggota tersebut mengatur ulang PIN saat masuk.</p>'+NAMES.map(function(n){return '<div class="flex items-center justify-between py-1 text-sm"><span>'+av(n,22)+' '+n+' · '+(S.users[n]?'PIN aktif':'belum diatur')+'</span>'+((cur==='Abi'||cur==='Umi')&&n!==cur&&S.users[n]?B('resetPin',n,'Reset','g'):'')+'</div>'}).join('')+'<div class="flex gap-2 mt-2"><input id="np" type="password" inputmode="numeric" maxlength="6" class="i" placeholder="PIN baru saya (ddmmyy)">'+B('myPin','','Ubah PIN','b')+'</div></div>'+'<div class="c"><div class="h">Cadangan offline</div><div class="flex gap-2 flex-wrap">'+B('exp','','Ekspor JSON')+'<label class="g cursor-pointer">Impor JSON<input id="impf" type="file" accept="application/json" class="hidden"></label>'+B('rst','','Reset ke Data Awal','g')+'</div></div>'}
+ +'<div class="c"><div class="h">PIN anggota keluarga</div><p class="text-xs text-slate-500 mb-2">PIN = tanggal lahir ddmmyy. Jika lupa, Abi (admin) dapat mereset, lalu anggota tersebut mengatur ulang PIN saat masuk.</p>'+NAMES.map(function(n){return '<div class="flex items-center justify-between py-1 text-sm"><span>'+av(n,22)+' '+n+' · '+(S.users[n]?'PIN aktif':'belum diatur')+'</span>'+(cur==='Abi'&&n!==cur&&S.users[n]?B('resetPin',n,'Reset','g'):'')+'</div>'}).join('')+'<div class="flex gap-2 mt-2"><input id="np" type="password" inputmode="numeric" maxlength="6" class="i" placeholder="PIN baru saya (ddmmyy)">'+B('myPin','','Ubah PIN','b')+'</div></div>'+'<div class="c"><div class="h">Cadangan offline</div><div class="flex gap-2 flex-wrap">'+B('exp','','Ekspor JSON')+'<label class="g cursor-pointer">Impor JSON<input id="impf" type="file" accept="application/json" class="hidden"></label>'+B('rst','','Reset ke Data Awal','g')+'</div></div>'}
 
 function render(){var m=$('main');if(!m)return;var tp=$('topnav'),bt=$('botnav');uc();
  if(!cur){m.classList.remove('ro');m.innerHTML=loginView();if(tp)tp.innerHTML='';if(bt)bt.innerHTML='';setBadge();var pn=$('pin');if(pn)pn.focus();return}
- if(tab==='set'&&cur==='Ade')tab='home';
- var tabs=TABS.filter(function(t){return t[0]!=='set'||cur!=='Ade'});
+ if(tab==='set'&&cur!=='Abi')tab='home';
+ var tabs=TABS.filter(function(t){return t[0]!=='set'||cur==='Abi'});
  var f={home:home,fam:fam,chk:chk,cal:cal,tgt:tgt,tr:tr,set:set}[tab]||home;
  m.classList.toggle('ro',!can(tab));m.innerHTML=tipH()+f();
  if(tp)tp.innerHTML=tabs.map(function(t){return '<button class="ch '+(tab===t[0]?'on':'')+'" data-a="tab" data-id="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('');
@@ -263,12 +263,13 @@ document.addEventListener('click',function(ev){var el=ev.target&&ev.target.close
 document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;
  if(el.type==='checkbox'&&el.dataset&&el.dataset.a){act(el.dataset.a,el.dataset.id);return}
  if(el.id==='avf'&&el.files&&el.files[0]){setAv(el.files[0]);return}
- if(el.id==='impf'&&el.files&&el.files[0]){var r=new FileReader();r.onload=function(){try{S=fix(JSON.parse(r.result));save();render();msg('Impor berhasil.')}catch(e){msg('File JSON tidak valid.')}};r.readAsText(el.files[0])}});
+ if(el.id==='impf'&&cur==='Abi'&&el.files&&el.files[0]){var r=new FileReader();r.onload=function(){try{S=fix(JSON.parse(r.result));save();render();msg('Impor berhasil.')}catch(e){msg('File JSON tidak valid.')}};r.readAsText(el.files[0])}});
 document.addEventListener('input',function(ev){if(ev.target&&ev.target.classList&&ev.target.classList.contains('sc'))liveAvg()});
 
 function act(a,id){
  if(!cur&&['pick','login','lpull'].indexOf(a)<0)return;
  if(GUARD[a]&&!can(GUARD[a]))return;
+ if(['saveCfg','pull','push','copy','exp','rst','resetPin','myPin'].indexOf(a)>=0&&cur!=='Abi')return;
  if(a==='pick'){pick=id;lerr='';render();return}
  if(a==='login'){var pw=val('pin');if(!pick)return;if(!validP(pw)){lerr='PIN berupa 6 angka tanggal lahir (ddmmyy).';render();return}
   if(S.users[pick]){if(S.users[pick]!==hp(pick,pw)){lerr='PIN salah. Coba lagi.';render();return}}else{S.users[pick]=hp(pick,pw);save()}
@@ -277,11 +278,11 @@ function act(a,id){
  if(a==='saveGoal'){var gv=parseFloat(val('gl'));if(isNaN(gv))return;S.goal=gv;save();render();return}
  if(a==='delAv'){delete S.avatars[cur];save();render();return}
  if(a==='logout'){cur=null;pick=null;lerr='';try{sessionStorage.removeItem('pkaa_u')}catch(e){}render();return}
- if(a==='lpull'){var lu=val('lu');if(lu){cfg.url=lu;lsSet(CK,JSON.stringify(cfg))}pull();return}
+ if(a==='lpull'){var lu=val('lu');if(lu){cfg.url=lu;cfg.pin=val('lp');cfg.auto=true;lsSet(CK,JSON.stringify(cfg))}pull();return}
  if(a==='addMine'){var mt=val('mi');if(!mt)return;(S.mine[cur]=S.mine[cur]||[]).push({id:uid(),t:mt,done:false});save();render();return}
  if(a==='togMine'){(S.mine[cur]||[]).forEach(function(x){if(x.id===id)x.done=!x.done});save();render();return}
  if(a==='delMine'){S.mine[cur]=(S.mine[cur]||[]).filter(function(x){return x.id!==id});save();render();return}
- if(a==='resetPin'){if(cur==='Abi'||cur==='Umi'){delete S.users[id];save();render()}return}
+ if(a==='resetPin'){if(cur==='Abi'){delete S.users[id];save();render()}return}
  if(a==='myPin'){var np=val('np');if(!validP(np)){msg('PIN harus 6 angka tanggal lahir (ddmmyy).');return}S.users[cur]=hp(cur,np);save();render();msg('PIN diperbarui.');return}
  if(a==='tab'){tab=id;window.scrollTo(0,0);render();return}
  if(a==='who'){S.who=id;save();render();return}
