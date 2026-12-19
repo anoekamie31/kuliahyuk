@@ -308,7 +308,7 @@ function home(){var p=pct(),now=Date.now(),d=DASH[cur]||DASH.Aa,cl=['#2563eb','#
  +nh+ag+'<div class="c"><div class="h">🎯 Fokus Saya</div>'+fh+'</div>'
  +'<div class="c"><div class="h">📌 Tugasku (diatur sendiri)</div>'+(mine||'<div class="text-sm text-slate-500 mb-2">Belum ada tugas pribadi. Tulis hal yang ingin Anda ingat atau kerjakan.</div>')+'<div class="flex gap-2 mt-2"><input id="mi" class="i" placeholder="Tambah tugas..."><button class="b" data-a="addMine">Tambah</button></div></div>'
  +(lm?'<div class="c"><div class="h">💌 Pesan terbaru</div><div class="text-xs text-slate-500">'+esc(lm.who)+' · '+esc(lm.type)+'</div><div class="text-sm whitespace-pre-wrap">'+esc(lm.t)+'</div></div>':'')
- +'<div class="c"><div class="h">Aksi cepat</div><div class="grid grid-cols-2 gap-2">'+B('tab','chk','✅ Checklist','b')+B('tab','tr','📝 Tryout &amp; Belajar','b')+B('tab','tgt','🎯 Target Kampus','b')+B('tab','fam','💌 Kirim Pesan','b')+'</div><button class="a mt-2" style="width:100%" data-a="wa">Kirim Ringkasan ke WhatsApp</button></div>'}
+ +'<div class="c"><div class="h">Aksi cepat</div><div class="grid grid-cols-2 gap-2">'+B('tab','chk','✅ Checklist','b')+B('tab','tr','📝 Tryout &amp; Belajar','b')+B('tab','tgt','🎯 Target Kampus','b')+B('tab','fam','💌 Kirim Pesan','b')+'</div></div>'}
 
 function fam(){var ppl=['Abi','Umi','Aa','Ade'];
  var chips=ppl.map(function(n){return '<button class="ch '+(S.who===n?'on':'')+'" data-a="who" data-id="'+n+'">'+n+'</button>'}).join('');
@@ -376,8 +376,6 @@ function copyCode(){var s=$('gasCode'),t=s?s.value:'';var ok=function(){msg2('Ko
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb(t,ok)});else fb(t,ok)}
 function fb(t,ok){var g=$('gv');if(g){g.value=t;g.select();try{document.execCommand('copy');ok()}catch(e){}}}
 function msg2(t){msg(t)}
-function waText(){var p=pct();return 'Langkah Bersama · Ringkasan Persiapan Aa\n✅ Checklist: '+p.d+'/'+p.n+' ('+p.p+'%)\n📝 Tryout dicatat: '+S.tryouts.length+' (skor terakhir: '+lastAvg()+')\n🎯 Target kampus: '+S.targets.length+'\nSemangat, Aa! 🤲'}
-
 document.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest?ev.target.closest('[data-a]'):null;if(!el||el.type==='checkbox')return;act(el.dataset.a,el.dataset.id)});
 document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;
  if(el.type==='checkbox'&&el.dataset&&el.dataset.a){act(el.dataset.a,el.dataset.id);return}
@@ -450,7 +448,6 @@ function act(a,id){
  if(a==='editN'){ed.n=id;render();return}
  if(a==='cancelN'){ed.n=null;render();return}
  if(a==='delN'){S.notes=S.notes.filter(function(x){return x.id!==id});save();render();return}
- if(a==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(waText()),'_blank');return}
  if(a==='saveCfg'){var sa=$('sa');cfg.url=val('su');cfg.pin=val('sp');cfg.auto=!!(sa&&sa.checked);lsSet(CK,JSON.stringify(cfg));st=cfg.url?(cfg.last?'ok':'dirty'):'lokal';setBadge();msg('Pengaturan disimpan.');return}
  if(a==='pull'){pull();return}
  if(a==='push'){push();return}
