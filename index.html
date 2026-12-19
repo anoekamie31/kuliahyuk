@@ -51,54 +51,54 @@ button:focus-visible{outline:2px solid #0284c7;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.an .tlf,.an .tn,.nd.cu{animation:none}}
 .nv{flex:1;font-size:10px;padding:6px 0;color:#64748b;min-width:0}.nv.on{color:#1e40af;font-weight:700}
 
-body{background:linear-gradient(180deg,#dbeafe,#f1f5f9 340px) no-repeat #f1f5f9;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{box-shadow:0 4px 18px rgba(30,64,175,.25)}
-.c{border:1px solid #e0e7ff;border-radius:18px;box-shadow:0 1px 2px rgba(30,64,175,.06),0 10px 28px rgba(37,99,235,.08)}
-.h{display:flex;align-items:center;gap:6px;font-size:15px;color:#1e3a8a}
-.b{background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 4px 12px rgba(37,99,235,.3);transition:transform .15s,filter .15s}
-.b:hover{background:linear-gradient(135deg,#1d4ed8,#4338ca);filter:brightness(1.05)}
+body{background:#f8fafc;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#172554}
+header{box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.c{border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.h{display:flex;align-items:center;gap:6px;font-size:17px;color:#1e3a8a}
+.b{background:#2563eb;box-shadow:none;transition:background-color .15s,transform .15s}
+.b:hover{background:#1d4ed8}
 .b:active,.a:active,.g:active{transform:scale(.97)}
-.a{background:linear-gradient(135deg,#0ea5e9,#06b6d4);box-shadow:0 4px 12px rgba(14,165,233,.3)}
-.g{background:#eef2ff;color:#3730a3}
+.a{background:#0369a1;box-shadow:none}
+.g{background:#f1f5f9;color:#334155}
 .i{border:1px solid #c7d2fe;border-radius:12px}
 .i:focus{outline:2px solid #6366f1;border-color:#6366f1}
 .ch{border:1px solid #c7d2fe;color:#3730a3}
-.ch.on{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border-color:transparent}
-.bar{background:#e0e7ff;height:9px}.bar>div{background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:99px}
-.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#06b6d4);border-radius:22px;box-shadow:0 12px 28px rgba(37,99,235,.3);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.ch.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.bar{background:#e2e8f0;height:8px}.bar>div{background:#2563eb;border-radius:99px}
+.hero{background:#1e40af;border-radius:18px;box-shadow:0 2px 8px rgba(15,23,42,.12);position:relative;overflow:hidden}
+.hero:after{display:none}
 .fchip{display:inline-block;margin-top:4px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
 .tip{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #2563eb;color:#1e3a8a}
-#botnav{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);border-top:1px solid #e0e7ff!important;box-shadow:0 -6px 20px rgba(30,64,175,.1)}
+#botnav{background:#fff!important;backdrop-filter:none;border-top:1px solid #e2e8f0!important;box-shadow:0 -1px 4px rgba(15,23,42,.08)}
 .nv.on{background:#eff6ff;border-top:2px solid #2563eb;border-radius:0 0 10px 10px}
-.num{background:linear-gradient(135deg,#1d4ed8,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#dbeafe,#e0f2fe);flex-shrink:0}
+.num{color:#1d4ed8}
+.ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#eff6ff;flex-shrink:0}
 
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
 button,a,input,select,label,summary{touch-action:manipulation}
-body{font-size:15px;line-height:1.5;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body{font-size:16px;line-height:1.5;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(min-width:768px){body{padding-bottom:24px}}
 header{padding-top:env(safe-area-inset-top)}
 #botnav{padding-bottom:env(safe-area-inset-bottom)}
 main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 .i,select.i,textarea.i{font-size:16px;min-height:46px}
 textarea.i{min-height:92px}
-.b,.a,.g{min-height:46px;padding:10px 16px;border-radius:14px}
+.b,.a,.g{min-height:46px;padding:10px 16px;border-radius:12px;font-size:15px}
 .ch{min-height:38px;padding:7px 14px;font-size:14px}
 .x{min-height:38px;min-width:38px;padding:6px 10px}
 input[type=checkbox]{width:22px;height:22px;flex-shrink:0}
-.nv{min-height:58px;font-size:11px;padding:6px 2px}
+.nv{min-height:58px;font-size:12px;padding:6px 2px}
 .nv .text-lg{font-size:21px}
 summary{min-height:36px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#1e3a8a;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 8px 20px rgba(30,64,175,.35);max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:768px){.toast{bottom:28px}}
-@media(max-width:400px){#badge{font-size:11px;padding:4px 9px}.hero{padding:14px}.c{padding:12px}.nv{font-size:10px}}
+@media(max-width:400px){#badge{font-size:11px;padding:4px 9px}.hero{padding:14px}.c{padding:12px}.nv{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
 </head>
 <body>
-<header class="sticky top-0 z-20 border-b border-blue-900" style="background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0ea5e9)">
+<header class="sticky top-0 z-20 border-b border-blue-900" style="background:#1e3a8a">
  <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
   <div class="min-w-0"><div class="font-bold text-white truncate">🧭 Langkah Bersama</div><div class="text-xs text-blue-100 truncate">Dashboard belajar keluarga</div></div>
   <div class="flex items-center gap-2 shrink-0"><span id="uchip"></span><span id="badge" data-a="syncNow" title="Ketuk untuk sinkron" style="cursor:pointer" class="text-xs font-semibold rounded-full px-3 py-1 bg-slate-100 text-slate-600 shrink-0">Lokal</span></div>
@@ -186,10 +186,10 @@ function seed(){
 }
 var NAMES=['Abi','Umi','Aa','Ade'],cur=null,pick=null,lerr='';
 try{cur=sessionStorage.getItem('pkaa_u')}catch(e){}
-var DASH={Aa:{g:'linear-gradient(135deg,#1e3a8a,#2563eb 55%,#6366f1)',f:'🎓 Fokus: Kuliah',e:'🎓',role:'Pelajar · pemilik rencana',cat:'u',tip:'Fokus kuliah: isi checklist, catat skor Tryout, dan ikuti peta persiapan menuju SNBT dan UM-PTKIN.'},
-Abi:{g:'linear-gradient(135deg,#0f172a,#1e40af 55%,#3b82f6)',f:'🧭 Fokus: Pendampingan & Administrasi',e:'👨',role:'Admin · urusan administrasi',cat:'a',tip:'Bantu urusan ke TMI Al-Basyariyah: sinkronisasi EMIS, NPSN, SKL, dan ijazah.'},
-Umi:{g:'linear-gradient(135deg,#1d4ed8,#4f46e5 55%,#7c3aed)',f:'🤲 Fokus: Pendampingan & Dukungan',e:'👩',role:'Pendamping · akun dan dukungan',cat:'s',tip:'Dampingi pembuatan akun SNPMB dan pasfoto, serta kirim doa untuk Aa.'},
-Ade:{g:'linear-gradient(135deg,#0369a1,#0ea5e9 55%,#22d3ee)',f:'📚 Fokus: Sekolah',e:'🧒',role:'Siswa SMP kelas 7 · penyemangat keluarga',cat:null,tip:'Fokus sekolah: selesaikan tugas harian liburan, kerjakan tugas dari Abi dan Umi, dan siapkan diri untuk semester baru!'}};
+var DASH={Aa:{g:'#1d4ed8',f:'🎓 Fokus: Kuliah',e:'🎓',role:'Pelajar · pemilik rencana',cat:'u',tip:'Fokus kuliah: isi checklist, catat skor Tryout, dan ikuti peta persiapan menuju SNBT dan UM-PTKIN.'},
+Abi:{g:'#1e3a8a',f:'🧭 Fokus: Pendampingan & Administrasi',e:'👨',role:'Admin · urusan administrasi',cat:'a',tip:'Bantu urusan ke TMI Al-Basyariyah: sinkronisasi EMIS, NPSN, SKL, dan ijazah.'},
+Umi:{g:'#4338ca',f:'🤲 Fokus: Pendampingan & Dukungan',e:'👩',role:'Pendamping · akun dan dukungan',cat:'s',tip:'Dampingi pembuatan akun SNPMB dan pasfoto, serta kirim doa untuk Aa.'},
+Ade:{g:'#0369a1',f:'📚 Fokus: Sekolah',e:'🧒',role:'Siswa SMP kelas 7 · penyemangat keluarga',cat:null,tip:'Fokus sekolah: selesaikan tugas harian liburan, kerjakan tugas dari Abi dan Umi, dan siapkan diri untuk semester baru!'}};
 var EDIT={chk:['Aa','Abi','Umi'],tgt:['Aa','Abi','Umi'],tr:['Aa']};
 var GUARD={tog:'chk',delC:'chk',addC:'chk',saveT:'tgt',editT:'tgt',delT:'tgt',addTry:'tr',delTry:'tr',plan:'tr',planReset:'tr',pm:'tr',ps:'tr',pr:'tr',saveN:'tr',editN:'tr',delN:'tr',saveGoal:'tr',addJ:'tr',delJ:'tr',togD:'chk',delD:'chk',lnkD:'chk',addD:'chk',togP:'tr',addP:'tr',delP:'tr'};
 function can(t){return !EDIT[t]||EDIT[t].indexOf(cur)>=0}
@@ -260,7 +260,7 @@ function anal(){var t=S.tryouts;
  var mn=Math.min.apply(null,avs.filter(function(n){return n>0}));
  var bars=t.length?SUB.map(function(x,i){return '<div class="flex items-center gap-2 text-xs py-0.5"><span style="width:30px">'+x+'</span><div class="bar flex-1"><div style="width:'+Math.min(100,avs[i]/10)+'%;'+(avs[i]===mn?'background:#0284c7':'')+'"></div></div><span style="width:34px;text-align:right">'+avs[i]+'</span></div>'}).join('')+'<div class="text-xs text-slate-500 mt-1">Batang oranye = subtes terlemah. Prioritaskan di jadwal belajar.</div>':'<div class="text-sm text-slate-500">Analisis subtes muncul setelah ada skor Tryout.</div>';
  return '<div class="c"><div class="h">Target &amp; analisis subtes</div>'+g+'<div class="mt-2">'+bars+'</div><div class="frm flex gap-2 mt-2"><input id="gl" type="number" inputmode="numeric" class="i" placeholder="Target skor rata-rata"><button class="b" data-a="saveGoal">Simpan</button></div></div>'}
-function uc(){var hd=document.querySelector('header');if(hd)hd.style.background=cur&&DASH[cur]?DASH[cur].g:'linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0ea5e9)';var u=$('uchip');if(u)u.innerHTML=cur?'<button class="ch" data-a="logout">'+av(cur,20)+' <span class="hidden sm:inline">'+cur+' · </span>Keluar</button>':''}
+function uc(){var hd=document.querySelector('header');if(hd)hd.style.background=cur&&DASH[cur]?DASH[cur].g:'#1e3a8a';var u=$('uchip');if(u)u.innerHTML=cur?'<button class="ch" data-a="logout">'+av(cur,20)+' <span class="hidden sm:inline">'+cur+' · </span>Keluar</button>':''}
 function loginView(){
  var cards=NAMES.map(function(n){var d=DASH[n];return '<button class="c text-left '+(pick===n?'ring':'')+'" data-a="pick" data-id="'+n+'"><div>'+av(n,52)+'</div><div class="font-bold">'+n+'</div><div class="text-xs text-slate-500">'+d.role+'</div><div class="text-xs mt-1 '+(S.users[n]?'text-emerald-700':'text-amber-700')+'">'+(S.users[n]?'PIN aktif':'Belum atur PIN')+'</div></button>'}).join('');
  var f='';
